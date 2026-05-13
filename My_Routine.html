@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Routine</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+   <link rel="stylesheet" href="./css/Style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter&display=swap">
+    <script src="./JavaScript/scripts.js" defer></script>
+</head>
+
+<body>
+    <!--Navigation Bar-->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="./Media/Logo.png" alt="logo" height="50" width="150">
+            </div>
+        
+                <div class="links">
+
+    <div class="dropdown">
+        <a href="index.html">Discover ▾</a>
+        <div class="dropdown-menu">
+            <a href="Natural_Skincare.html">Natural Skincare</a>
+            <a href="Feature_Skincare.html">Products</a>
+            <a href="Budget_Friendly.html">Budget Options</a>
+        </div>
+    </div>
+
+    <a href="My_Routine.html" class="on">My Routine</a>
+    <a href="About_us.html">About us</a>
+    <a href="Contact_us.html">Contact us</a>
+
+</div>
+            <div class="profile">
+                <a href="./Profile.html">
+                    <img src="./Media/userAfter.png" alt="Profile Logo">
+                </a>
+            </div>
+        </nav>
+    </header>
+    <br><br>
+
+    <section class="routineP">
+        <h1>Hi, Ave</h1>
+        <p>Ready for today’s steps?</p>
+    </section>
+
+    <!--Dashboard-->
+    <section class="dashboard">
+         <h2>My Dashboard</h2>
+<article class="card1">
+
+  <div class="overview">
+
+    <div>
+      <h2>Overview</h2>
+    </div>
+
+    <div>
+      <div class="pie">
+        <h3>2/5</h3>
+      </div>
+
+      <p>
+        You’ve completed 2 of 5 steps today. Let’s keep the glow flowing!
+      </p>
+    </div>
+
+  </div>
+
+  <div class="upcoming">
+
+    <div>
+      <h2>Upcoming Step</h2>
+    </div>
+
+    <div>
+      <h3>Rines Hair Mask - in 20 min</h3>
+
+      <p>
+        Your hair is absorbing nutrients right now. I’ll notify you at the perfect time.
+      </p>
+
+      <button>snooze</button>
+      <button>done</button>
+    </div>
+
+  </div>
+
+</article>
+        
+
+        <div class="part2">
+
+            <article class="card2">
+                <h2>Tips and discover</h2>
+                <img src="Media/SkinCare.jpg" alt="SkinCare Picture">
+                <p>Make sure to cleanse your skin morning and night...</p>
+                <a class="btn2" href="index.html">Discover Page</a>
+            </article>
+
+            <article class="card2">
+                <h2>Today's Steps</h2><br><br>
+
+                <label><input name="steps" type="checkbox" value="Cleanser">Cleanser</label>
+                <label><input name="steps" type="checkbox" value="Toner">Toner</label>
+                <label><input name="steps" type="checkbox" value="Serum">Serum</label>
+                <label><input name="steps" type="checkbox" value="Moisturizer">Moisturizer</label>
+                <label><input name="steps" type="checkbox" value="Sunscreen">Sunscreen</label>
+
+            </article>
+
+            <article class="card4">
+                <h2>Streak & Progress</h2>
+                <div class="streak-icon">🔥</div>
+                <h2>3</h2>
+                <p class="streak-text">days streak</p>
+            </article>
+
+        </div>
+    </section>
+
+   <section id="adaptRoutine">
+    
+<div class="adapt-header">
+    <h1>Adapt Routine</h1>
+
+    <button type="button" class="reset-btn" onclick="resetRoutine()" title="Reset form">
+        Reset↩
+    </button>
+
+    </div>
+<p class="adapt-desc">
+    Tells us about your current skin/hair condition so we can create a personalized plan
+</p>
+
+<form class="contact-form" id="aboutForm">
+        <!-- FACE -->
+        <div>
+            <h2>🌿 Face Concerns</h2>
+
+    <label><input type="checkbox" name="Face_Concerns" value="Acne" > Acne</label>
+    <label><input type="checkbox" name="Face_Concerns" value="Oily Skin"> Oily Skin</label>
+    <label><input type="checkbox" name="Face_Concerns" value="Redness"> Redness</label>
+    <label><input type="checkbox" name="Face_Concerns" value="Dry Skin"> Dry Skin</label>
+    <label><input type="checkbox" name="Face_Concerns" value="Damage"> Damage</label>
+</div>
+
+<!-- HAIR -->
+<div>
+    <h2>💇 Hair Concerns</h2>
+
+    <label><input type="checkbox" name="Hair_Concerns" value="Frizz" > Frizz</label>
+    <label><input type="checkbox" name="Hair_Concerns" value="Hair Fall"> Hair Fall</label>
+    <label><input type="checkbox" name="Hair_Concerns" value="Dry Hair"> Dry Hair</label>
+</div>
+        <!-- ALLERGIES / SENSITIVITY -->
+        <div>
+            <h2>⚠️ Sensitivity</h2>
+
+            <label><input type="radio" name="Product_Sensitivity" value="Sensitive" > Sensitive</label>
+            <label><input type="radio" name="Product_Sensitivity" value="Normal"> Normal</label>
+        </div>
+
+        <!-- PREFERENCES -->
+        <div>
+            <h2>✨ Product Preferences</h2>
+
+            <label><input type="checkbox" name="Product_Preference" value="Natural" > Natural</label>
+            <label><input type="checkbox" name="Product_Preference" value="Fragrance Free"> Fragrance Free</label>
+            <label><input type="checkbox" name="Product_Preference" value="Dermatologist-approved"> Dermatologist-approved</label>
+            <label><input type="checkbox" name="Product_Preference" value="Sensitive-skin friendly"> Sensitive-skin friendly</label>
+        </div>
+
+        <br>
+        <div id="routineErrorBox"></div>
+
+        <button type="submit">Build Routine</button>
+    </form>
+</section>
+
+
+
+    <!--Footer-->
+    <footer>
+        <p> © 2025 Auri - All rights reserved</p>
+    
+        <div class="social">
+            <p>Follow us on:</p>
+    
+            <a href="https://x.com/auri1019966?s=11&t=4tpI4EBMDq5WKxhsz12-rw">
+                <i class="fa-brands fa-twitter"></i>
+                </a>
+    
+    
+            <a href="https://sa.linkedin.com/in/auri-0-60760a3b9">
+                <i class="fa-brands fa-linkedin"></i>
+            </a>
+        </div>
+    </footer>
+
+</body>
+
+</html>

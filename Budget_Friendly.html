@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Budget Friendly Alternative</title>
+  <link rel="stylesheet" href="./css/Style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="./JavaScript/scripts.js" defer></script>
+</head>
+
+<body>
+  <header>
+<!-- Navigation Bar -->
+     <nav class="navbar">
+      <div class="logo">
+        <img src="./Media/Logo.png" alt="logo" height="50" width="150">
+      </div>
+      <div class="links">
+
+        <div class="dropdown">
+
+          <a href="index.html" class="on">Discover ▾</a>
+          <div class="dropdown-menu">
+            <a href="./Natural_Skincare.html">Natural Skincare</a>
+            <a href="./Feature_Skincare.html">Products</a>
+            <a href="./Budget_Friendly.html">Budget Options</a>
+          </div>
+        </div>
+        <a href="My_Routine.html">My Routine</a>
+        <a href="About_us.html">About us</a>
+        <a href="Contact_us.html">Contact us</a>
+      </div>
+      <div class="profile">
+        <a href="./Profile.html">
+          <img src="./Media/userAfter.png" alt="Profile Logo">
+        </a>
+      </div>
+    </nav>
+  </header>
+
+
+  <section class="hero-budget">
+    <div class="hero-text">
+      <h1>Budget Friendly alternative</h1>
+      <p>Affordable products with great results for everyday use.</p>
+    </div>
+  </section>
+
+  <div class="filters">
+    <button onclick="filterItems('all')">All</button>
+    <button onclick="filterItems('moisturizer')">Moisturizer</button>
+    <button onclick="filterItems('serum')">Serum</button>
+    <button onclick="filterItems('cleanser')">Cleanser</button>
+    <button onclick="filterItems('sunscreen')">Sunscreen</button>
+    <button onclick="filterItems('toner')">Toner</button>
+  </div>
+
+  <section class="budget" id="budget">
+    <h2 class="addH2">Budget Friendly Products</h2>
+    <div class="Compare">
+
+<!-- Sunscreen Part -->
+       <article class="Compare-products filter-item" data-type="sunscreen">
+        <div class="box">
+          <img src="./Media/La-Roche-Posay-Anthelios-SPF-50.jpg" alt="La Roche-Posay Anthelios SPF 50">
+          <h2>La Roche-Posay Anthelios SPF 50</h2>
+          <p class="text5">High protection, lightweight formula.</p>
+          <p class="price">150–250 SAR</p>
+        </div>
+
+        <div class="arrow">→</div>
+
+        <div class="box">
+          <img src="./Media/Nivea-Sun-SPF-50.jpg" alt="Nivea Sun SPF 50">
+          <h2>Nivea Sun SPF 50</h2>
+          <p class="text5">Daily UV protection at low price</p>
+          <p class="price">40–80 SAR</p>
+        </div>
+      </article>
+
+      <article class="Compare-products filter-item" data-type="sunscreen">
+        <div class="box">
+          <img src="./Media/Eucerin-Oil-Control-SPF-50.jpg" alt="Eucerin Oil Control SPF 50">
+          <h2>Eucerin Oil Control SPF 50</h2>
+          <p class="text5">Mattifying sunscreen for oily skin.</p>
+          <p class="price">130–200 SAR</p>
+        </div>
+
+        <div class="arrow">→</div>
+
+        <div class="box">
+          <img src="./Media/Garnier-Ambre-Solaire-SPF-50.jpg"
+            alt="Garnier Ambre Solaire SPF 50">
+          <h2>Garnier Ambre Solaire SPF 50</h2>
+          <p class="text5">Affordable sun protection for daily use.</p>
+          <p class="price">35–70 SAR</p>
+        </div>
+      </article>
+
+<!-- Moisturizer Part -->
+       <article class="Compare-products filter-item" data-type="moisturizer">
+        <div class="box">
+          <img src="./Media/Neutrogena-Hydro-Boost-Water-Gel-(50g).jpg" alt="Neutrogena Hydro Boost">
+          <h2>Neutrogena Hydro Boost</h2>
+          <p class="text5">Light gel hydration that absorbs fast.</p>
+          <p class="price">70–120 SAR</p>
+        </div>
+
+        <div class="arrow">→</div>
+
+        <div class="box">
+          <img src="./Media/Nivea-Soft-Moisturizing-Cream.jpg" alt="Nivea Soft Cream">
+          <h2>Nivea Soft Cream</h2>
+          <p class="text5">Affordable daily moisturizer.</p>
+          <p class="price">15–30 SAR</p>
+        </div>
+      </article>
+
+      <article class="Compare-products filter-item" data-type="moisturizer">
+        <div class="box">
+          <img src="./Media/Clinique-Moisture-Surge.jpg" alt="Clinique Moisture Surge">
+          <h2>Clinique Moisture Surge</h2>
+          <p class="text5">Deep hydration with gel texture.</p>
+          <p class="price">200–300 SAR</p>
+        </div>
+
+        <div class="arrow">→</div>
+
+        <div class="box">
+          <img src="./Media/Johnson's-Baby-Lotion-200mL.jpg" alt="Johnson’s Baby Cream">
+          <h2>Johnson’s Baby Cream</h2>
+          <p class="text5">Gentle cream for soft skin.</p>
+          <p class="price">10–25 SAR</p>
+        </div>
+      </article>
+
+
+<!-- Serum Part -->
+       <article class="Compare-products filter-item" data-type="serum">
+        <div class="box">
+          <img src="./Media/CeraVeSkinRenewingVitaminCSerum.jpg" alt="CeraVe Skin Renewing Vitamin C Serum">
+          <h2>CeraVe Skin Renewing Vitamin C Serum</h2>
+          <p class="text5">Helps brighten skin, smooth texture, and protect against environmental damage</p>
+          <p class="price">90–140 SAR</p>
+        </div>
+
+        <div class="arrow">→</div>
+
+        <div class="box">
+          <img src="./Media/GarnierSkinActiveFastBrightVitaminCSerum.jpg"
+            alt="Garnier Skin Active Fast Bright Vitamin C Serum">
+          <h2>Garnier Skin Active Fast Bright Vitamin C Serum</h2>
+          <p class="text5">Budget-friendly serum that boosts glow and improves dull skin</p>
+          <p class="price">30–60 SAR</p>
+        </div>
+      </article>
+
+      <article class="Compare-products filter-item" data-type="serum">
+        <div class="box">
+          <img src="./Media/LaRoche-PosayPureVitaminCSerum.jpg" alt="La Roche-Posay Pure Vitamin C Serum">
+          <h2>La Roche-Posay Pure Vitamin C Serum</h2>
+          <p class="text5">Premium serum that combines hydration and antioxidant protection.</p>
+          <p class="price">200–300 SAR</p>
+        </div>
+
+        <div class="arrow">→</div>
+
+        <div class="box">
+          <img src="./Media/TheOrdinaryHyaluronicAcid2+B5.jpg" alt="The Ordinary Hyaluronic Acid 2% + B5">
+          <h2>The Ordinary Hyaluronic Acid 2% + B5</h2>
+          <p class="text5">Hydrates skin deeply and improves softness and elasticity.</p>
+          <p class="price">50–80 SAR</p>
+        </div>
+      </article>
+
+      <article class="Compare-products  filter-item" data-type="serum">
+        <div class="box">
+          <img src="./Media/CeraVeVitaminCSerumwithHyaluronicAcid.jpg"
+            alt="CeraVe Vitamin C Serum with Hyaluronic Acid">
+          <h2>CeraVe Vitamin C Serum with Hyaluronic Acid</h2>
+          <p class="text5">Helps brighten, smooth, and strengthen the skin with gentle ingredients.</p>
+          <p class="price">120–250 SAR</p>
+        </div>
+
+        <div class="arrow">→</div>
+
+        <div class="box">
+          <img src="./Media/TheOrdinaryAscorbicAcid8+AlphaArbutin2.jpg"
+            alt="The Ordinary Ascorbic Acid 8% + Alpha Arbutin 2%">
+          <h2>The Ordinary Ascorbic Acid 8% + Alpha Arbutin 2%</h2>
+          <p class="text5">Targets dark spots and uneven skin tone at an affordable price.</p>
+          <p class="price">120 SAR</p>
+        </div>
+      </article>
+
+<!-- Cleanser Part -->
+      <article class="Compare-products filter-item" data-type="cleanser">
+        <div class="box">
+          <img src="./Media/CeraVe-Hydrating-Cleanser.jpg" alt="CeraVe Hydrating Cleanser">
+          <h2>CeraVe Hydrating Cleanser</h2>
+          <p class="text5">Gentle cleanser that protects skin barrier.</p>
+          <p class="price">90–140 SAR</p>
+        </div>
+
+        <div class="arrow">→</div>
+
+        <div class="box">
+          <img src="./Media/Cetaphil-Gentle-Cleanser.jpg" alt="Cetaphil Gentle Cleanser">
+          <h2>Cetaphil Gentle Cleanser</h2>
+          <p class="text5">Soft daily cleanser for sensitive skin</p>
+          <p class="price">30–60 SAR</p>
+        </div>
+      </article>
+
+      <article class="Compare-products filter-item" data-type="cleanser">
+        <div class="box">
+          <img src="./Media/La-Roche-Posay-Toleriane-Cleanser.jpg" alt="La Roche-Posay Toleriane Cleanser">
+          <h2>La Roche-Posay Toleriane Cleanser</h2>
+          <p class="text5">Soothing cleanser for sensitive skin.</p>
+          <p class="price">90–140 SAR</p>
+        </div>
+
+        <div class="arrow">→</div>
+
+        <div class="box">
+          <img src="./Media/Simple-Face-Wash.jpg" alt="Simple Face Wash">
+          <h2>Simple Face Wash</h2>
+          <p class="text5">Light cleanser that removes dirt gently.</p>
+          <p class="price">25–45 SAR</p>
+        </div>
+      </article>
+
+<!-- Toner Part -->
+      <article class="Compare-products filter-item" data-type="toner">
+        <div class="box">
+          <img src="./Media/Pixi-Glow-Tonic.jpg" alt="Pixi Glow Tonic">
+          <h2>Pixi Glow Tonic</h2>
+          <p class="text5">Brightens and smooths skin texture.</p>
+          <p class="price">90–140 SAR</p>
+        </div>
+
+        <div class="arrow">→</div>
+
+        <div class="box">
+          <img src="./Media/Garnier-Toner.jpg" alt="Garnier Toner">
+          <h2>Garnier Toner</h2>
+          <p class="text5">Refreshes skin and cleans leftover dirt.</p>
+          <p class="price">20-40 SAR</p>
+        </div>
+      </article>
+
+      <article class="Compare-products filter-item" data-type="toner">
+        <div class="box">
+          <img src="./Media/Thayers-Witch-Hazel.jpg" alt="Thayers Witch Hazel">
+          <h2>Thayers Witch Hazel</h2>
+          <p class="text5">Calms and hydrates skin.</p>
+          <p class="price">70–110 SAR</p>
+        </div>
+
+        <div class="arrow">→</div>
+
+        <div class="box">
+          <img src="./Media/Rose-Water-Toner.jpg" alt="Rose Water Toner">
+          <h2>Rose Water Toner</h2>
+          <p class="text5">Natural toner that refreshes skin.</p>
+          <p class="price">15–35 SAR</p>
+        </div>
+      </article>
+
+    </div>
+
+  </section>
+
+  <footer>
+    <p> © 2025 Auri - All rights reserved</p>
+
+    <div class="social">
+      <p>Follow us on:</p>
+
+      <a href="https://x.com/auri1019966?s=11&t=4tpI4EBMDq5WKxhsz12-rw">
+        <i class="fa-brands fa-twitter"></i>
+      </a>
+
+
+      <a href="https://sa.linkedin.com/in/auri-0-60760a3b9">
+        <i class="fa-brands fa-linkedin"></i>
+      </a>
+    </div>
+  </footer>
+
+</body>
+
+</html>

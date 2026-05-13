@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Natural Skincare at Home</title>
+    <link rel="stylesheet" href="./css/Style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="./JavaScript/scripts.js" defer></script>
+</head>
+<body>
+  <header>
+   <!--Navigation Bar-->
+       <nav class="navbar">
+         <div class="logo">
+          <img src="./Media/Logo.png" alt="logo" height="50" width="150">
+         </div>
+         <div class="links">
+
+
+    <div class="dropdown">
+       <a href="index.html" class="on">Discover ▾</a>
+        <div class="dropdown-menu">
+            <a href="Natural_Skincare.html">Natural Skincare</a>
+            <a href="Feature_Skincare.html">Products</a>
+            <a href="Budget_Friendly.html">Budget Options</a>
+        </div>
+    </div>
+
+    <a href="My_Routine.html">My Routine</a>
+    <a href="About_us.html">About us</a>
+    <a href="Contact_us.html">Contact us</a>
+
+</div>
+         <div class="profile">
+          <a href="./Profile.html">
+                    <img src="./Media/userAfter.png" alt="Profile Logo">
+            </a>
+        </div>
+        </nav> 
+  </header>
+
+  <section class="hero-natural">
+    <div class="hero-text">
+      <h1>Natural Skincare at Home</h1>
+      <p>Easy natural remedies to care for your skin at home.</p>
+    </div>
+  </section>
+
+  <div class="filters">
+    <button onclick="filterItems('all')">All</button>
+    <button onclick="filterItems('face')">Face</button>
+    <button onclick="filterItems('hair')">Hair</button>
+    <button onclick="filterItems('body')">Body</button>
+    <button onclick="filterItems('hands')">Hands</button>
+  </div>
+
+
+  <div class="recipes">
+
+  <!-- face Part -->
+    <div class="card filter-item" data-type="face"
+         data-steps="Mix honey and lemon|Apply on face|Leave 10 minutes|Wash with water">
+
+      <img src="./Media/Honey&lemon.jpg" alt="Honey & Lemon">
+
+      <div class="card-text">
+        <h2>Honey & Lemon</h2>
+        <p>Brightens and gently cleans the skin.</p>
+        <button onclick="showDetails(this)">View Steps</button>
+      </div>
+    </div>
+
+    <div class="card filter-item" data-type="face"
+         data-steps="Slice cucumber|Place on face|Leave 10-15 min|Rinse with water">
+
+      <img src="./Media/MoisturizingOatFaceMask.jpg" alt="Yogurt Mask">
+
+      <div class="card-text">
+        <h2>Yogurt Mask</h2>
+        <p>Softens and brightens skin.</p>
+        <button onclick="showDetails(this)">View Steps</button>
+      </div>
+    </div>
+
+    <div class="card filter-item" data-type="face"
+         data-steps="Slice cucumber|Place on face|Leave 10-15 min|Rinse with water">
+
+      <img src="./Media/CucumberMask.jpg" alt="Cucumber Mask">
+
+      <div class="card-text">
+        <h2>Cucumber Mask</h2>
+        <p>Soothes and refreshes tired skin.</p>
+        <button onclick="showDetails(this)">View Steps</button>
+      </div>
+    </div>
+
+    <div class="card filter-item" data-type="face"
+         data-steps="Mash avocado|Apply on face|Leave 10-15 min|Rinse with water">
+
+      <img src="./Media/AvocadoMask.jpg" alt="Avocado Mask">
+
+      <div class="card-text">
+        <h2>Avocado Mask</h2>
+        <p>Deeply hydrates and softens dry skin.</p>
+        <button onclick="showDetails(this)">View Steps</button>
+      </div>
+    </div>
+
+  <!-- Hair Part -->
+    <div class="card filter-item" data-type="hair"
+         data-steps="Warm coconut oil|Massage scalp|Leave 30 minutes|Wash">
+
+      <img src="./Media/CoconutOil.jpg" alt="Coconut Oil">
+
+      <div class="card-text">
+        <h2>Coconut Oil</h2>
+        <p>Strengthens hair.</p>
+        <button onclick="showDetails(this)">View Steps</button>
+      </div>
+    </div>
+
+    <div class="card filter-item" data-type="hair"
+         data-steps="Apply aloe vera|Massage scalp|Leave 20 minutes|Rinse">
+
+      <img src="./Media/AloeVera.jpg" alt="Aloe Vera">
+
+      <div class="card-text">
+        <h2>Aloe Vera</h2>
+        <p>Soothes scalp.</p>
+        <button onclick="showDetails(this)">View Steps</button>
+      </div>
+    </div>
+
+  <!--Body Part -->
+    <div class="card filter-item" data-type="body"
+         data-steps="Mix coffee and oil|Scrub body|Massage gently|Wash">
+
+      <img src="./Media/CoffeeScrub.jpg" alt="Coffee Scrub">
+
+      <div class="card-text">
+        <h2>Coffee Scrub</h2>
+        <p>Removes dead skin.</p>
+        <button onclick="showDetails(this)">View Steps</button>
+      </div>
+    </div>
+
+    <div class="card filter-item" data-type="body"
+         data-steps="Mix sugar and honey|Scrub gently|Wash">
+
+      <img src="./Media/Homemade-Sugar-Honey-Scrub-Recipe.jpg" alt="Sugar Scrub">
+
+      <div class="card-text">
+        <h2>Sugar Scrub</h2>
+        <p>Softens body skin.</p>
+        <button onclick="showDetails(this)">View Steps</button>
+      </div>
+    </div>
+
+    <!--Hands Part -->
+   <div class="card filter-item" data-type="hands"
+         data-steps="Apply olive oil|Massage hands|Leave 15 minutes|Clean">
+
+      <img src="./Media/oil-olivia.jpg" alt="Olive Oil Care">
+
+      <div class="card-text">
+        <h2>Olive Oil Care</h2>
+        <p>Moisturizes hands deeply.</p>
+        <button onclick="showDetails(this)">View Steps</button>
+      </div>
+    </div>
+
+    <div class="card filter-item" data-type="hands"
+         data-steps="Mix lemon and sugar|Scrub hands|Wash">
+
+      <img src="./Media/lemonScrub.jpg" alt="Lemon Scrub">
+
+      <div class="card-text">
+         <h2>Lemon Scrub</h2>
+        <p>Brightens hands.</p>
+        <button onclick="showDetails(this)">View Steps</button>
+      </div>
+    </div>
+
+   </div>
+
+   <footer>
+    <p> © 2025 Auri - All rights reserved</p>
+
+    <div class="social">
+        <p>Follow us on:</p>
+
+        <a href="https://x.com/auri1019966?s=11&t=4tpI4EBMDq5WKxhsz12-rw">
+            <i class="fa-brands fa-twitter"></i>
+            </a>
+
+
+        <a href="https://sa.linkedin.com/in/auri-0-60760a3b9">
+            <i class="fa-brands fa-linkedin"></i>
+        </a>
+    </div>
+</footer>
+</body>
+</html>

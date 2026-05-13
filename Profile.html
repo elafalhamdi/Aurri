@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="./css/Style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter&display=swap">
+    <script src="./JavaScript/scripts.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <!--Navigation Bar-->
+        <nav class="navbar">
+            <div class="logo">
+                <img src="./Media/Logo.png" alt="logo" height="50" width="150">
+            </div>
+            <div class="links">
+
+
+                <div class="dropdown">
+                    <a href="index.html">Discover ▾</a>
+                    <div class="dropdown-menu">
+                        <a href="Natural_Skincare.html">Natural Skincare</a>
+                        <a href="Feature_Skincare.html">Products</a>
+                        <a href="Budget_Friendly.html">Budget Options</a>
+                    </div>
+                </div>
+
+                <a href="My_Routine.html">My Routine</a>
+                <a href="About_us.html">About us</a>
+                <a href="Contact_us.html">Contact us</a>
+
+            </div>
+            <div class="profile">
+                <a href="./Profile.html" class="on">
+                    <img src="./Media/userAfter.png" alt="Profile Logo">
+                </a>
+            </div>
+        </nav>
+    </header>
+
+
+
+<div class="profilePage">
+    <section class="first-section">
+
+        <div class="cover">
+        </div>
+
+        <div class="profile-content">
+
+            <div class="avatar">
+                <img src="Media/userAfter.png" alt="UserPicture">
+                <div class="edit-icon">✎</div>
+            </div>
+
+            <div class="info">
+                <h1>Ave Bieber</h1>
+                <p class="username">@AveBieber@gmail.com · Member since Jan 2025</p>
+
+                <div class="meta">
+                    <span>📍 Jeddah, SA</span>
+                    <span>✨ Glow Journey</span>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button>Edit Profile</button>
+                <button>Share</button>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Stats Bar -->
+    <section class="second-section">
+        <div class="stat-card">
+            <h1>9</h1>
+            <p>🔥Day Streak</p>
+        </div>
+
+        <div class="stat-card">
+            <h1>1,340</h1>
+            <p>Auri Points</p>
+            <span class="stat-sub">✦ Level 4 — Glow</span>
+        </div>
+
+        <div class="stat-card">
+            <h1>5</h1>
+            <p>Badges Earned</p>
+        </div>
+    </section>
+
+    <!-- Skin & hair profile -->
+
+    <section class="third-section">
+        <div>
+            <h1>Skin & Hair Profile</h1>
+            <span class="extra">✚ Edit info</span>
+        </div>
+
+
+        <div class="mainCard">
+            <article class="card">
+                <p>Skin Type</p>
+                <h2>Combination</h2>
+                <span class="tag">T-Zone oiliness</span>
+            </article>
+
+            <article class="card">
+                <p>Hair Type</p>
+                <h2>Wavy 2B</h2>
+                <span class="tag">Frizz-prone</span>
+            </article>
+
+            <article class="card">
+                <p>Skin Concern</p>
+                <h2>Hyperpigmentation</h2>
+                <span class="tag">Mild</span>
+            </article>
+
+            <article class="card">
+                <p>Hair Concern</p>
+                <h2>Dryness</h2>
+                <span class="tag">Split ends</span>
+            </article>
+        </div>
+    </section>
+
+
+    <!-- Before & after -->
+    <section class="fourth-section">
+        <h1>Before And After </h1>
+        <div class="comparison-cards">
+            <div class="img-card ">
+                <div class="image-box"> <img src="Media/userBefore.png" alt=""></div>
+                <p class="label">BEFORE</p>
+                <span class="date">Feb 10, 2026</span>
+            </div>
+
+            <div class="img-card ">
+                <div class="image-box"><img src="Media/userAfter.png" alt=""></div>
+                <p class="label">AFTER</p>
+                <span class="date">Apr 10, 2026</span>
+            </div>
+        </div>
+
+        <div class="upload-box">
+            <label for="uploadInput">+ Add Today’s Photo</label>
+            <input type="file" id="uploadInput" accept="image/*">
+        </div>
+
+
+    </section>
+
+
+
+
+
+  </div>
+
+<!-- ===================== MY DATA ===================== -->
+<section class="third-section">
+    <div>
+      <h1>My Saved Data</h1>
+    </div>
+  
+    <!-- Buttons -->
+    <div class="data-btn-group">
+      <button class="data-toggle-btn" onclick="toggleTable('contactSection', this)">
+        📋 View Contact Submissions
+      </button>
+      <button class="data-toggle-btn" onclick="toggleTable('routineSection', this)">
+        🧴 View My Routines
+      </button>
+    </div>
+
+    <!-- Contact Table -->
+  <div id="contactSection" class="hidden-section">
+    <h2 class="section-subtitle">Contact Submissions</h2>
+    <div id="contactError" class="error-msg"></div>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>First Name</th><th>Last Name</th><th>Gender</th>
+            <th>Mobile</th><th>Email</th><th>Subject</th><th>Message</th>
+          </tr>
+        </thead>
+        <tbody id="contactBody">
+          <tr><td colspan="7">Loading...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Routine Table -->
+  <div id="routineSection"  class="hidden-section">
+    <h2 class="section-subtitle">My Routines</h2>
+    <div id="routineError" class="error-msg"></div>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Face Concerns</th><th>Hair Concerns</th>
+            <th>Preferences</th><th>Sensitivity</th>
+          </tr>
+        </thead>
+        <tbody id="routineBody">
+          <tr><td colspan="4">Loading...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+
+    <footer>
+        <p> © 2025 Auri - All rights reserved</p>
+
+        <div class="social">
+            <p>Follow us on:</p>
+            <a href="https://x.com/auri1019966?s=11&t=4tpI4EBMDq5WKxhsz12-rw" title="Follow Auri on Twitter"
+                aria-label="Follow Auri on Twitter">
+                <i class="fa-brands fa-twitter"></i>
+            </a>
+
+            <a href="https://sa.linkedin.com/in/auri-0-60760a3b9" title="Connect with Auri on LinkedIn"
+                aria-label="Connect with Auri on LinkedIn">
+                <i class="fa-brands fa-linkedin"></i>
+            </a>
+        </div>
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discover</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="./css/Style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter&display=swap">
+    <script src="./JavaScript/scripts.js" defer></script>
+</head>
+
+<body>
+
+<header>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+
+        <div class="logo">
+            <img src="./Media/Logo.png" alt="logo" height="50" width="150">
+        </div>
+
+        <div class="links">
+
+            <div class="dropdown">
+                <a href="index.html" class="on">Discover ▾</a>
+                <div class="dropdown-menu">
+                    <a href="Natural_Skincare.html">Natural Skincare</a>
+                    <a href="Feature_Skincare.html">Products</a>
+                    <a href="Budget_Friendly.html">Budget Options</a>
+                </div>
+            </div>
+
+            <a href="My_Routine.html">My Routine</a>
+            <a href="About_us.html">About us</a>
+            <a href="Contact_us.html">Contact us</a>
+
+        </div>
+
+        <div class="profile">
+            <a href="./Profile.html">
+                    <img src="./Media/userAfter.png" alt="Profile Logo">
+            </a>
+        </div>
+
+    </nav>
+</header>
+
+<main>
+
+    <!-- First Section -->
+    <section class="StartImage">
+        <div class="StartImage-content">
+            <h1>Your Beauty Routine</h1>
+            <p>
+                Your Personalized skincare journey, powered by smart insight <br>
+                and real results
+            </p>
+        </div>
+    </section>
+
+    <!-- Natural Skincare -->
+    <section class="recommended" id="natural">
+        <a href="./Natural_Skincare.html" class="linkPage">
+            <h1>Natural Skincare at Home</h1>
+        </a>
+
+        <div class="recipes">
+
+            <div class="card"
+            data-steps="Slice cucumber|Place on face|Leave 10-15 min|Rinse with water">
+                <img src="./Media/CucumberMask.jpg" alt="Cucumber Mask">
+                <h2>Cucumber Mask</h2>
+                <p>Soothes and refreshes tired skin.</p>
+                <button onclick="showDetails(this)">View Steps</button>
+            </div>
+
+            <div class="card" data-steps="Mix honey and lemon|Apply on face|Leave 10 minutes|Wash with water">
+
+                <img src="./Media/Honey&lemon.jpg" alt="Honey & Lemon">
+                <h2>Honey & Lemon</h2>
+                <p>Brightens and gently cleans the skin.</p>
+                <button onclick="showDetails(this)">View Steps</button>
+            </div>
+
+            <div class="card" data-steps="Mix coffee and oil|Scrub body|Massage gently|Wash">
+
+                <img src="./Media/CoffeeScrub.jpg" alt="Coffee Scrub">
+                <h2>Coffee Scrub</h2>
+                <p>Removes dead skin for a smooth feel.</p>
+                <button onclick="showDetails(this)">View Steps</button>
+            </div>
+
+            <div class="card" data-steps="Mash avocado|Apply on face|Leave 10-15 min|Rinse with water">
+                <img src="./Media/AvocadoMask.jpg" alt="Avocado Mask">
+                <h2>Avocado Mask</h2>
+                <p>Deeply hydrates and softens dry skin.</p>
+                <button onclick="showDetails(this)">View Steps</button>
+            </div>
+
+            <div class="card" data-steps="Warm coconut oil|Massage scalp|Leave 30 minutes|Wash">
+
+                <img src="./Media/CoconutOil.jpg" alt="Coconut Oil">
+                <h2>Coconut Oil</h2>
+                <p>Strengthens hair.</p>
+                <button onclick="showDetails(this)">View Steps</button>
+            </div>
+
+            <div class="card" data-steps="Apply aloe vera|Massage scalp|Leave 20 minutes|Rinse">
+                <img src="./Media/AloeVera.jpg" alt="Aloe Vera">
+                <h2>Aloe Vera</h2>
+                <p>Soothes scalp.</p>
+                <button onclick="showDetails(this)">View Steps</button>
+            </div>
+             <a href="Natural_Skincare.html" class="more-btn">See More ↓</a>
+        </div>
+
+    </section>
+
+
+    <!--Second Section-(Feature Skincare Products)-->
+  <section class="feature-products" id="products">
+    <a href="./Feature_Skincare.html" class="linkPage">
+    <h1>Feature Skincare Product</h1>
+    </a>
+    <div class="products">
+
+    <article class="product">
+      <div class="circle">
+        <img src="./Media/HydratingFaceSerum.jpg" alt="Product 1"></div>
+        <div class="text4">
+          <h2>🌿 1. Hydrating Face Serum</h2>
+          <p>A lightweight serum designed to deeply hydrate and nourish the skin. It helps restore moisture balance,
+            leaving your skin soft, smooth, and glowing throughout the day. Perfect for dry and sensitive skin types.</p>
+        </div>
+    </article>
+
+    <article class="product">
+      <div class="circle">
+        <img src="./Media/GentleFoamingCleanser.jpg" alt="Product 2"></div>
+        <div class="text4">
+          <h3>🌸 2. Gentle Foaming Cleanser</h3>
+          <p>A mild cleanser that effectively removes dirt, oil, and makeup without stripping the skin’s natural moisture.
+             It leaves your face feeling fresh, clean, and comfortable after every use..</p>
+        </div>
+    </article>
+
+    <article class="product">
+      <div class="circle">
+        <img src="./Media/DailySunscreenSPF50.jpg" alt="Product 3"></div>
+        <div class="text4">
+          <h3>☀️ 3. Daily Sunscreen SPF 50</h3>
+          <p>A broad-spectrum sunscreen that protects your skin from harmful UVA and UVB rays. Its lightweight, 
+            non-greasy formula makes it ideal for everyday use under makeup or on its own.</p>
+        </div>
+      
+    </article>
+
+    <article class="product">
+      <div class="circle">
+        <img src="./Media/DeepMoisturizingCream.jpg" alt="Product 4"></div>
+        <div class="text4">
+          <h3>💧 4. Deep Moisturizing Cream</h3>
+          <p>A rich moisturizing cream that provides long-lasting hydration and strengthens the skin barrier. 
+            It helps reduce dryness and improves skin texture over time.</p>
+        </div>
+    </article>
+
+    </div>
+    
+  <a href="Feature_Skincare.html" class="more-btn">See More ↓</a>
+
+  </section>
+
+    <!--Third Section-(Budget Friendly Alternatives)-->
+  
+
+  <section class="budget" id="budget">
+        <a href="./Budget_Friendly.html" class="linkPage">
+    <h1>Budget Friendly Alternatives</h1>
+    </a>
+    <div class="Compare">
+
+      <article class="Compare-products">
+        <div class="box">
+          <img src="./Media/LaRoche-PosayPureVitaminC10Serum.jpg" alt="La Roche-Posay Pure Vitamin C10 Serum">
+          <h2>La Roche-Posay Pure Vitamin C10 Serum</h2>
+          <p class="text5">A high-quality serum that brightens skin, improves radiance, and helps reduce fine lines.</p>
+          <p class="price">250–320 SAR</p>
+        </div>
+
+        <div class="arrow">→</div>
+
+        <div class="box">
+          <img src="./Media/TheOrdinaryVitaminCSuspension23+HASpheres2.jpg"  alt="The Ordinary Vitamin C Suspension 23% + HA Spheres 2%">
+          <h3>The Ordinary Vitamin C Suspension 23% + HA Spheres 2%</h3>
+          <p class="text5">Affordable high-strength vitamin C that helps even out skin tone and improve glow.</p>
+          <p class="price">50–80 SAR</p>
+        </div>
+      </article>
+
+      <article class="Compare-products">
+        <div class="box">
+          <img src="./Media/CeraVeMoisturizingCream.jpg" alt="CeraVe Moisturizing Cream">
+          <h4>CeraVe Moisturizing Cream</h4>
+          <p class="text5">Deeply hydrates and repairs the skin barrier with ceramides and hyaluronic acid.</p>
+          <p class="price">70–120 SAR</p>
+        </div>
+
+        <div class="arrow">→</div>
+
+        <div class="box">
+          <img src="./Media/NeutrogenaHydroBoostWaterGel(50g).jpg" alt="Neutrogena Hydro Boost Water Gel">
+          <h4>Neutrogena Hydro Boost Water Gel</h4>
+          <p class="text5">Lightweight gel moisturizer that hydrates instantly without feeling greasy</p>
+          <p class="price">50–100 SAR</p>
+        </div>
+      </article>
+
+      <article class="Compare-products">
+        <div class="box">
+          <img src="./Media/CeraVeSkinRenewingVitaminCSerum.jpg" alt="CeraVe Skin Renewing Vitamin C Serum">
+          <h4>CeraVe Skin Renewing Vitamin C Serum</h4>
+          <p class="text5">Helps brighten skin, smooth texture, and protect against environmental damage</p>
+          <p class="price">90–140 SAR</p>
+        </div>
+
+        <div class="arrow">→</div>
+
+        <div class="box">
+          <img src="./Media/GarnierSkinActiveFastBrightVitaminCSerum.jpg" alt="Garnier Skin Active Fast Bright Vitamin C Serum">
+          <h4>Garnier Skin Active Fast Bright Vitamin C Serum</h4>
+          <p class="text5">Budget-friendly serum that boosts glow and improves dull skin</p>
+          <p class="price">30–60 SAR</p>
+        </div>
+      </article>
+
+     
+    </div>
+
+  <a href="Budget_Friendly.html" class="more-btn">See More ↓</a>
+  </section>
+    </main>
+
+
+<footer>
+    <p>© 2025 Auri - All rights reserved</p>
+
+    <div class="social">
+        <p>Follow us on:</p>
+
+        <a href="https://x.com/auri1019966?s=11&t=4tpI4EBMDq5WKxhsz12-rw">
+            <i class="fa-brands fa-twitter"></i>
+        </a>
+
+        <a href="https://sa.linkedin.com/in/auri-0-60760a3b9">
+            <i class="fa-brands fa-linkedin"></i>
+        </a>
+    </div>
+</footer>
+
+</body>
+</html>

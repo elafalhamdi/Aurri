@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feature Skincare Products</title>
+    <link rel="stylesheet" href="./css/Style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="./JavaScript/scripts.js" defer></script>
+</head>
+<body>
+<header>
+   <!--Navigation Bar-->
+       <nav class="navbar">
+         <div class="logo">
+          <img src="./Media/Logo.png" alt="logo" height="50" width="150">
+         </div>
+           <div class="links">
+
+    <div class="dropdown">
+      <a href="index.html" class="on">Discover ▾</a>
+        <div class="dropdown-menu">
+            <a href="Natural_Skincare.html">Natural Skincare</a>
+            <a href="Feature_Skincare.html">Products</a>
+            <a href="Budget_Friendly.html">Budget Options</a>
+        </div>
+    </div>
+
+    <a href="My_Routine.html">My Routine</a>
+    <a href="About_us.html">About us</a>
+    <a href="Contact_us.html">Contact us</a>
+
+</div>
+         <div class="profile">
+          <a href="./Profile.html">
+                    <img src="./Media/userAfter.png" alt="Profile Logo">
+            </a>
+        </div>
+        </nav> 
+  </header>
+
+  <section class="hero-feature">
+    <div class="hero-text">
+      <h1>Feature Skincare Products</h1>
+      <p>High-quality skincare products for healthy, glowing skin.</p>
+    </div>
+  </section>
+
+  <div class="filters">
+    <button onclick="filterItems('all')">All</button>
+    <button onclick="filterItems('face')">Face</button>
+    <button onclick="filterItems('hair')">Hair</button>
+    <button onclick="filterItems('body')">Body</button>
+    <button onclick="filterItems('hands')">Hands</button>
+  </div>
+
+  
+  <section class="feature-products" id="products">
+        <h2 class="addH2">Feature Skinecare Products</h2>
+    <div class="products">
+
+<!--Face Part-->
+    <article class="product filter-item" data-type="face">
+      <div class="circle">
+        <img src="./Media/CeraVe-Hydrating-Cleanser-For-Normal-To-Dry-Skin(236ml).jpg" alt="CeraVe Hydrating Facial Cleanser"></div>
+        <div class="text4">
+          <h2>CeraVe Hydrating Facial Cleanser</h2>
+          <p>A gentle, non-foaming cleanser designed to effectively remove dirt, oil, and impurities while maintaining the skin's natural moisture barrier.
+             Enriched with ceramides and hyaluronic acid, it helps keep the skin hydrated, soft, and comfortable after every use. Ideal for normal to dry and sensitive skin types.</p>
+        </div>
+    </article>
+
+    <article class="product filter-item" data-type="face">
+      <div class="circle">
+        <img src="./Media/LaRochePosayPureVitaminCSerumC10Anti-wrinkleConcentrate30ml.jpg" alt="La Roche-Posay Vitamin C Serum"></div>
+        <div class="text4">
+          <h2>La Roche-Posay Vitamin C Serum</h2>
+          <p>A powerful brightening serum formulated with pure Vitamin C to improve skin radiance and even out skin tone. It helps reduce the appearance of dark spots, fine lines, and dullness,
+             leaving the skin looking smoother, healthier, and more luminous with continued use.</p>
+        </div>
+    </article>
+
+    <article class="product filter-item" data-type="face">
+      <div class="circle">
+        <img src="./Media/The-Ordinary-Niacinamide-10+Zinc1.jpg" alt="The Ordinary Niacinamide 10% + Zinc 1%"></div>
+        <div class="text4">
+          <h2>The Ordinary Niacinamide 10% + Zinc 1%</h2>
+          <p>A lightweight serum that targets blemishes, excess oil, and enlarged pores. It helps balance sebum production, reduce redness, 
+            and improve overall skin texture, making it suitable for oily and acne-prone skin.</p>
+        </div>
+    </article>
+
+
+ <!--Hair Part-->
+    <article class="product filter-item" data-type="hair">
+      <div class="circle">
+        <img src="./Media/OGXArgaOilShampoo.jpg" alt="OGX Argan Oil Shampoo"></div>
+        <div class="text4">
+          <h2>OGX Argan Oil Shampoo</h2>
+          <p>A nourishing shampoo infused with argan oil that deeply hydrates and strengthens dry or damaged hair. It helps restore shine, reduce frizz,
+             and improve hair softness, leaving it smooth and manageable after every wash.</p>
+        </div>
+      
+    </article>
+
+    <article class="product filter-item" data-type="hair">
+      <div class="circle">
+        <img src="./Media/L'OreΓòáu╠êalElvive-Total-Repair5-Conditioner.jpg" alt="L'Oréal Elvive Total Repair 5 Conditioner"></div>
+        <div class="text4">
+          
+          <h2>L'Oréal Elvive Total Repair 5 Conditioner</h2>
+          <p>A repairing conditioner specially formulated to treat five signs of hair damage: dryness, roughness, dullness, weakness, and split ends.
+             It works to restore strength, improve texture, and leave hair feeling silky and healthy</p>
+        </div>
+      
+    </article>
+    
+    <article class="product filter-item" data-type="hair">
+      <div class="circle">
+        <img src="./Media/Vatika-Naturals-Coconut-Hair-Oil200ml.jpg" alt="Vatika Coconut Hair Oil"></div>
+        <div class="text4">
+          <h2>Vatika Coconut Hair Oil</h2>
+          <p>A deeply nourishing hair oil enriched with coconut extracts that penetrate the scalp and hair strands. It helps strengthen roots, 
+            reduce hair fall, and improve overall hair health while adding natural shine.</p>
+        </div>
+      
+    </article>
+
+ <!--Body Part-->
+    <article class="product filter-item" data-type="body">
+      <div class="circle">
+        <img src="./Media/Nivea-Soft-Moisturizing-Cream.jpg" alt="Nivea Soft Moisturizing Cream"></div>
+        <div class="text4">
+          <h2>Nivea Soft Moisturizing Cream</h2>
+          <p>A lightweight and fast-absorbing cream that provides long-lasting hydration for the body, face, and hands. Its refreshing formula leaves the skin feeling soft,
+             smooth, and revitalized without any greasy residue.</p>
+        </div>
+    </article>
+
+    <article class="product filter-item" data-type="body">
+      <div class="circle">
+        <img src="./Media/Dove-Deep-Moisture-Body-Wash.jpg" alt="Dove Deep Moisture Body Wash"></div>
+        <div class="text4">
+          <h2>Dove Deep Moisture Body Wash</h2>
+          <p>A creamy body wash that gently cleanses while delivering deep moisture to the skin. It helps maintain the skin's natural barrier
+            , leaving it soft, nourished, and refreshed after every shower.</p>
+        </div>
+    </article>
+
+    <article class="product filter-item" data-type="body">
+      <div class="circle">
+        <img src="./Media/Vaseline-Intensive-Care-Body-Lotion.jpg" alt="Vaseline Intensive Care Lotion"></div>
+        <div class="text4">
+          <h2>Vaseline Intensive Care Lotion</h2>
+          <p>A rich moisturizing lotion designed to heal and protect very dry skin. It penetrates deeply to restore moisture, 
+            improve skin texture, and provide long-lasting hydration throughout the day.</p>
+        </div>
+    </article>
+    
+    
+<!--Hands Part-->
+    <article class="product filter-item" data-type="hands">
+      <div class="circle">
+        <img src="./Media/Vaseline-Intensive-Care-Body-Lotion.jpg" alt="Product 6"></div>
+        <div class="text4">
+          <h2>Vaseline Intensive Care Lotion</h2>
+          <p>A rich moisturizing lotion designed to heal and protect very dry skin. It penetrates deeply to restore moisture, 
+            improve skin texture, and provide long-lasting hydration throughout the day.</p>
+        </div>
+    </article>
+
+    <article class="product filter-item" data-type="hands">
+      <div class="circle">
+        <img src="./Media/Shea-Hand-Balm.jpg" alt="The Body Shop Shea Hand Cream"></div>
+        <div class="text4">
+          <h2>The Body Shop Shea Hand Cream</h2>
+          <p>A rich and creamy formula infused with shea butter that deeply nourishes and softens the hands.
+             It helps protect against dryness and leaves the skin feeling smooth and comfortable..</p>
+        </div>
+    </article>
+
+    <article class="product filter-item" data-type="hair">
+      <div class="circle">
+        <img src="./Media/Burt's-Bees-Almond-Milk-Hand-Cream.jpg" alt="Burt's Bees Almond Milk Hand Cream"></div>
+        <div class="text4">
+          <h2>Burt's Bees Almond Milk Hand Cream</h2>
+          <p>A natural hand cream enriched with almond milk and vitamin E that helps soothe, nourish, and protect dry hands. 
+            It provides long-lasting hydration while keeping the skin soft and healthy.</p>
+        </div>
+    </article>
+    </div>
+
+  </section>
+
+  <footer>
+    <p> © 2025 Auri - All rights reserved</p>
+
+    <div class="social">
+        <p>Follow us on:</p>
+
+        <a href="https://x.com/auri1019966?s=11&t=4tpI4EBMDq5WKxhsz12-rw">
+            <i class="fa-brands fa-twitter"></i>
+            </a>
+
+
+        <a href="https://sa.linkedin.com/in/auri-0-60760a3b9">
+            <i class="fa-brands fa-linkedin"></i>
+        </a>
+    </div>
+</footer>
+    
+</body>
+</html>
