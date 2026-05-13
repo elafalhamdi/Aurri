@@ -1,206 +1,133 @@
-# sqlstring
+# parseurl
 
 [![NPM Version][npm-version-image]][npm-url]
 [![NPM Downloads][npm-downloads-image]][npm-url]
 [![Node.js Version][node-image]][node-url]
 [![Build Status][travis-image]][travis-url]
-[![Coverage Status][coveralls-image]][coveralls-url]
+[![Test Coverage][coveralls-image]][coveralls-url]
 
-Simple SQL escape and format for MySQL
+Parse a URL with memoization.
 
 ## Install
 
+This is a [Node.js](https://nodejs.org/en/) module available through the
+[npm registry](https://www.npmjs.com/). Installation is done using the
+[`npm install` command](https://docs.npmjs.com/getting-started/installing-npm-packages-locally):
+
 ```sh
-$ npm install sqlstring
+$ npm install parseurl
 ```
 
-## Usage
-
-<!-- eslint-disable no-unused-vars -->
+## API
 
 ```js
-var SqlString = require('sqlstring');
+var parseurl = require('parseurl')
 ```
 
-### Escaping query values
+### parseurl(req)
 
-**Caution** These methods of escaping values only works when the
-[NO_BACKSLASH_ESCAPES](https://dev.mysql.com/doc/refman/5.7/en/sql-mode.html#sqlmode_no_backslash_escapes)
-SQL mode is disabled (which is the default state for MySQL servers).
+Parse the URL of the given request object (looks at the `req.url` property)
+and return the result. The result is the same as `url.parse` in Node.js core.
+Calling this function multiple times on the same `req` where `req.url` does
+not change will return a cached parsed object, rather than parsing again.
 
-In order to avoid SQL Injection attacks, you should always escape any user
-provided data before using it inside a SQL query. You can do so using the
-`SqlString.escape()` method:
+### parseurl.original(req)
 
-```js
-var userId = 'some user provided value';
-var sql    = 'SELECT * FROM users WHERE id = ' + SqlString.escape(userId);
-console.log(sql); // SELECT * FROM users WHERE id = 'some user provided value'
-```
+Parse the original URL of the given request object and return the result.
+This works by trying to parse `req.originalUrl` if it is a string, otherwise
+parses `req.url`. The result is the same as `url.parse` in Node.js core.
+Calling this function multiple times on the same `req` where `req.originalUrl`
+does not change will return a cached parsed object, rather than parsing again.
 
-Alternatively, you can use `?` characters as placeholders for values you would
-like to have escaped like this:
+## Benchmark
 
-```js
-var userId = 1;
-var sql    = SqlString.format('SELECT * FROM users WHERE id = ?', [userId]);
-console.log(sql); // SELECT * FROM users WHERE id = 1
-```
+```bash
+$ npm run-script bench
 
-Multiple placeholders are mapped to values in the same order as passed. For example,
-in the following query `foo` equals `a`, `bar` equals `b`, `baz` equals `c`, and
-`id` will be `userId`:
+> parseurl@1.3.3 bench nodejs-parseurl
+> node benchmark/index.js
 
-```js
-var userId = 1;
-var sql    = SqlString.format('UPDATE users SET foo = ?, bar = ?, baz = ? WHERE id = ?',
-  ['a', 'b', 'c', userId]);
-console.log(sql); // UPDATE users SET foo = 'a', bar = 'b', baz = 'c' WHERE id = 1
-```
+  http_parser@2.8.0
+  node@10.6.0
+  v8@6.7.288.46-node.13
+  uv@1.21.0
+  zlib@1.2.11
+  ares@1.14.0
+  modules@64
+  nghttp2@1.32.0
+  napi@3
+  openssl@1.1.0h
+  icu@61.1
+  unicode@10.0
+  cldr@33.0
+  tz@2018c
 
-This looks similar to prepared statements in MySQL, however it really just uses
-the same `SqlString.escape()` method internally.
+> node benchmark/fullurl.js
 
-**Caution** This also differs from prepared statements in that all `?` are
-replaced, even those contained in comments and strings.
+  Parsing URL "http://localhost:8888/foo/bar?user=tj&pet=fluffy"
 
-Different value types are escaped differently, here is how:
+  4 tests completed.
 
-* Numbers are left untouched
-* Booleans are converted to `true` / `false`
-* Date objects are converted to `'YYYY-mm-dd HH:ii:ss'` strings
-* Buffers are converted to hex strings, e.g. `X'0fa5'`
-* Strings are safely escaped
-* Arrays are turned into list, e.g. `['a', 'b']` turns into `'a', 'b'`
-* Nested arrays are turned into grouped lists (for bulk inserts), e.g. `[['a',
-  'b'], ['c', 'd']]` turns into `('a', 'b'), ('c', 'd')`
-* Objects that have a `toSqlString` method will have `.toSqlString()` called
-  and the returned value is used as the raw SQL.
-* Objects are turned into `key = 'val'` pairs for each enumerable property on
-  the object. If the property's value is a function, it is skipped; if the
-  property's value is an object, toString() is called on it and the returned
-  value is used.
-* `undefined` / `null` are converted to `NULL`
-* `NaN` / `Infinity` are left as-is. MySQL does not support these, and trying
-  to insert them as values will trigger MySQL errors until they implement
-  support.
+  fasturl            x 2,207,842 ops/sec ±3.76% (184 runs sampled)
+  nativeurl - legacy x   507,180 ops/sec ±0.82% (191 runs sampled)
+  nativeurl - whatwg x   290,044 ops/sec ±1.96% (189 runs sampled)
+  parseurl           x   488,907 ops/sec ±2.13% (192 runs sampled)
 
-You may have noticed that this escaping allows you to do neat things like this:
+> node benchmark/pathquery.js
 
-```js
-var post  = {id: 1, title: 'Hello MySQL'};
-var sql = SqlString.format('INSERT INTO posts SET ?', post);
-console.log(sql); // INSERT INTO posts SET `id` = 1, `title` = 'Hello MySQL'
-```
+  Parsing URL "/foo/bar?user=tj&pet=fluffy"
 
-And the `toSqlString` method allows you to form complex queries with functions:
+  4 tests completed.
 
-```js
-var CURRENT_TIMESTAMP = { toSqlString: function() { return 'CURRENT_TIMESTAMP()'; } };
-var sql = SqlString.format('UPDATE posts SET modified = ? WHERE id = ?', [CURRENT_TIMESTAMP, 42]);
-console.log(sql); // UPDATE posts SET modified = CURRENT_TIMESTAMP() WHERE id = 42
-```
+  fasturl            x 3,812,564 ops/sec ±3.15% (188 runs sampled)
+  nativeurl - legacy x 2,651,631 ops/sec ±1.68% (189 runs sampled)
+  nativeurl - whatwg x   161,837 ops/sec ±2.26% (189 runs sampled)
+  parseurl           x 4,166,338 ops/sec ±2.23% (184 runs sampled)
 
-To generate objects with a `toSqlString` method, the `SqlString.raw()` method can
-be used. This creates an object that will be left un-touched when using in a `?`
-placeholder, useful for using functions as dynamic values:
+> node benchmark/samerequest.js
 
-**Caution** The string provided to `SqlString.raw()` will skip all escaping
-functions when used, so be careful when passing in unvalidated input.
+  Parsing URL "/foo/bar?user=tj&pet=fluffy" on same request object
 
-```js
-var CURRENT_TIMESTAMP = SqlString.raw('CURRENT_TIMESTAMP()');
-var sql = SqlString.format('UPDATE posts SET modified = ? WHERE id = ?', [CURRENT_TIMESTAMP, 42]);
-console.log(sql); // UPDATE posts SET modified = CURRENT_TIMESTAMP() WHERE id = 42
-```
+  4 tests completed.
 
-If you feel the need to escape queries by yourself, you can also use the escaping
-function directly:
+  fasturl            x  3,821,651 ops/sec ±2.42% (185 runs sampled)
+  nativeurl - legacy x  2,651,162 ops/sec ±1.90% (187 runs sampled)
+  nativeurl - whatwg x    175,166 ops/sec ±1.44% (188 runs sampled)
+  parseurl           x 14,912,606 ops/sec ±3.59% (183 runs sampled)
 
-```js
-var sql = 'SELECT * FROM posts WHERE title=' + SqlString.escape('Hello MySQL');
-console.log(sql); // SELECT * FROM posts WHERE title='Hello MySQL'
-```
+> node benchmark/simplepath.js
 
-### Escaping query identifiers
+  Parsing URL "/foo/bar"
 
-If you can't trust an SQL identifier (database / table / column name) because it is
-provided by a user, you should escape it with `SqlString.escapeId(identifier)` like this:
+  4 tests completed.
 
-```js
-var sorter = 'date';
-var sql    = 'SELECT * FROM posts ORDER BY ' + SqlString.escapeId(sorter);
-console.log(sql); // SELECT * FROM posts ORDER BY `date`
-```
+  fasturl            x 12,421,765 ops/sec ±2.04% (191 runs sampled)
+  nativeurl - legacy x  7,546,036 ops/sec ±1.41% (188 runs sampled)
+  nativeurl - whatwg x    198,843 ops/sec ±1.83% (189 runs sampled)
+  parseurl           x 24,244,006 ops/sec ±0.51% (194 runs sampled)
 
-It also supports adding qualified identifiers. It will escape both parts.
+> node benchmark/slash.js
 
-```js
-var sorter = 'date';
-var sql    = 'SELECT * FROM posts ORDER BY ' + SqlString.escapeId('posts.' + sorter);
-console.log(sql); // SELECT * FROM posts ORDER BY `posts`.`date`
-```
+  Parsing URL "/"
 
-If you do not want to treat `.` as qualified identifiers, you can set the second
-argument to `true` in order to keep the string as a literal identifier:
+  4 tests completed.
 
-```js
-var sorter = 'date.2';
-var sql    = 'SELECT * FROM posts ORDER BY ' + SqlString.escapeId(sorter, true);
-console.log(sql); // SELECT * FROM posts ORDER BY `date.2`
-```
-
-Alternatively, you can use `??` characters as placeholders for identifiers you would
-like to have escaped like this:
-
-```js
-var userId = 1;
-var columns = ['username', 'email'];
-var sql     = SqlString.format('SELECT ?? FROM ?? WHERE id = ?', [columns, 'users', userId]);
-console.log(sql); // SELECT `username`, `email` FROM `users` WHERE id = 1
-```
-**Please note that this last character sequence is experimental and syntax might change**
-
-When you pass an Object to `.escape()` or `.format()`, `.escapeId()` is used to avoid SQL injection in object keys.
-
-### Formatting queries
-
-You can use `SqlString.format` to prepare a query with multiple insertion points,
-utilizing the proper escaping for ids and values. A simple example of this follows:
-
-```js
-var userId  = 1;
-var inserts = ['users', 'id', userId];
-var sql     = SqlString.format('SELECT * FROM ?? WHERE ?? = ?', inserts);
-console.log(sql); // SELECT * FROM `users` WHERE `id` = 1
-```
-
-Following this you then have a valid, escaped query that you can then send to the database safely.
-This is useful if you are looking to prepare the query before actually sending it to the database.
-You also have the option (but are not required) to pass in `stringifyObject` and `timeZone`,
-allowing you provide a custom means of turning objects into strings, as well as a
-location-specific/timezone-aware `Date`.
-
-This can be further combined with the `SqlString.raw()` helper to generate SQL
-that includes MySQL functions as dynamic vales:
-
-```js
-var userId = 1;
-var data   = { email: 'foobar@example.com', modified: SqlString.raw('NOW()') };
-var sql    = SqlString.format('UPDATE ?? SET ? WHERE `id` = ?', ['users', data, userId]);
-console.log(sql); // UPDATE `users` SET `email` = 'foobar@example.com', `modified` = NOW() WHERE `id` = 1
+  fasturl            x 17,159,456 ops/sec ±3.25% (188 runs sampled)
+  nativeurl - legacy x 11,635,097 ops/sec ±3.79% (184 runs sampled)
+  nativeurl - whatwg x    240,693 ops/sec ±0.83% (189 runs sampled)
+  parseurl           x 42,279,067 ops/sec ±0.55% (190 runs sampled)
 ```
 
 ## License
 
-[MIT](LICENSE)
+  [MIT](LICENSE)
 
-[npm-version-image]: https://img.shields.io/npm/v/sqlstring.svg
-[npm-downloads-image]: https://img.shields.io/npm/dm/sqlstring.svg
-[npm-url]: https://npmjs.org/package/sqlstring
-[travis-image]: https://img.shields.io/travis/mysqljs/sqlstring/master.svg
-[travis-url]: https://travis-ci.org/mysqljs/sqlstring
-[coveralls-image]: https://img.shields.io/coveralls/mysqljs/sqlstring/master.svg
-[coveralls-url]: https://coveralls.io/r/mysqljs/sqlstring?branch=master
-[node-image]: https://img.shields.io/node/v/sqlstring.svg
+[coveralls-image]: https://badgen.net/coveralls/c/github/pillarjs/parseurl/master
+[coveralls-url]: https://coveralls.io/r/pillarjs/parseurl?branch=master
+[node-image]: https://badgen.net/npm/node/parseurl
 [node-url]: https://nodejs.org/en/download
+[npm-downloads-image]: https://badgen.net/npm/dm/parseurl
+[npm-url]: https://npmjs.org/package/parseurl
+[npm-version-image]: https://badgen.net/npm/v/parseurl
+[travis-image]: https://badgen.net/travis/pillarjs/parseurl/master
+[travis-url]: https://travis-ci.org/pillarjs/parseurl
